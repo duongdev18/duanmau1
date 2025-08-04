@@ -1,0 +1,18 @@
+RewriteEngine On
+
+# Nếu file hoặc thư mục không tồn tại, chuyển về index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Bảo vệ file .htaccess
+<Files .htaccess>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Bảo vệ file config
+<FilesMatch "\.(env|config|sql)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch> 
